@@ -2,7 +2,8 @@
 Production prediction pipeline for the Ames House Prices competition.
 
 Contract (per the PDF rubric):
-- `predict(csv_path)` returns a 1-D `numpy.ndarray` of `SalePrice` predictions,
+- `prever_precos(caminho_csv)` returns a 1-D `numpy.ndarray` of `SalePrice`
+  predictions, delegating to `predict(csv_path)`,
   one per row of the input CSV, in the same row order.
 - No NaN, no infinity, no negative values.
 - Runtime <= 1 minute for typical test CSVs (~1,500 rows).
@@ -71,12 +72,17 @@ def predict(csv_path: str | Path) -> np.ndarray:
     return preds
 
 
+def prever_precos(caminho_csv: str | Path) -> np.ndarray:
+    """Expose the prediction entry point required by the submission grader."""
+    return predict(caminho_csv)
+
+
 if __name__ == "__main__":
     default_csv = REPO / "teste_publico.csv"
     csv = Path(sys.argv[1]) if len(sys.argv) > 1 else default_csv
     if not csv.exists():
         sys.exit(f"CSV not found: {csv}")
-    y_hat = predict(csv)
+    y_hat = prever_precos(csv)
     print(f"Predictions: {len(y_hat)} rows")
     print(f"  min:  ${y_hat.min():,.2f}")
     print(f"  max:  ${y_hat.max():,.2f}")

@@ -28,7 +28,7 @@ Avaliados via `RepeatedKFold(n_splits=5, n_repeats=3, random_state=42)` no repos
 
 | Arquivo | Função |
 |---|---|
-| `pipeline.py`            | Ponto de entrada. Função `predict(csv_path) -> np.ndarray`. |
+| `pipeline.py`            | Ponto de entrada. Função `prever_precos(caminho_csv) -> np.ndarray`. |
 | `modelo.joblib`          | Modelo treinado serializado (~520 KB). |
 | `src/preprocessing.py`   | Transformadores customizados referenciados pelo pickle do modelo. |
 | `src/__init__.py`        | Marcador de pacote. |
@@ -42,10 +42,10 @@ Avaliados via `RepeatedKFold(n_splits=5, n_repeats=3, random_state=42)` no repos
 
 ```bash
 pip install -r requirements.txt
-python -c "from pipeline import predict; print(predict('teste_secreto.csv'))"
+python -c "from pipeline import prever_precos; print(prever_precos('teste_secreto.csv'))"
 ```
 
-A função `predict(csv_path)` retorna um `numpy.ndarray` 1-D de `float64`, uma predição por linha do CSV de entrada, na mesma ordem das linhas, sem coluna de `Id`, sem `NaN`, sem `inf`, sem valores negativos.
+A função `prever_precos(caminho_csv)` retorna um `numpy.ndarray` 1-D de `float64`, uma predição por linha do CSV de entrada, na mesma ordem das linhas, sem coluna de `Id`, sem `NaN`, sem `inf`, sem valores negativos.
 
 Também é possível executar como script para um *smoke test*:
 ```bash
